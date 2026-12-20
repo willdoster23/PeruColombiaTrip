@@ -1,0 +1,80 @@
+Drop a .jpg into this 'mine' folder with one of these names to replace that card's photo.
+Anything missing falls back to the trip page's photo.
+
+hero.jpg  - opening photo
+islands.jpg  - end photo
+miraflores.jpg, aguas.jpg, cusco.jpg, medellin.jpg, cartagena.jpg  - city chapter openers (also overview cards)
+
+fly-to-lima.jpg  - Fly to Lima
+miraflores-clifftop-walk.jpg  - Miraflores clifftop walk
+huaca-pucllana.jpg  - Huaca Pucllana
+mercado-n-1-de-surquillo.jpg  - Mercado N°1 de Surquillo
+barranco.jpg  - Barranco
+rincon-chami.jpg  - Rincón Chami
+ballestas-islands-boat-trip.jpg  - Ballestas Islands boat trip
+humboldt-penguins.jpg  - Humboldt penguins
+the-candelabro.jpg  - The Candelabro
+pisco-vineyard.jpg  - Pisco vineyard
+dune-buggies-at-huacachina.jpg  - Dune buggies at Huacachina
+sandboarding.jpg  - Sandboarding
+san-francisco-catacombs.jpg  - San Francisco catacombs
+plaza-mayor.jpg  - Plaza Mayor
+chifa-in-barrio-chino.jpg  - Chifa in Barrio Chino
+museo-larco.jpg  - Museo Larco
+antigua-taberna-queirolo.jpg  - Antigua Taberna Queirolo
+isolina.jpg  - Isolina
+fly-lima-to-cusco.jpg  - Fly Lima to Cusco
+perurail-to-aguas-calientes.jpg  - PeruRail to Aguas Calientes
+aguas-calientes-hot-springs.jpg  - Aguas Calientes hot springs
+kusi-paya.jpg  - Kusi Paya
+bus-up-to-the-gate.jpg  - Bus up to the gate
+machu-picchu-mountain.jpg  - Machu Picchu Mountain
+the-citadel.jpg  - The citadel
+llamas-on-the-terraces.jpg  - Llamas on the terraces
+train-back-toward-cusco.jpg  - Train back toward Cusco
+la-chomba.jpg  - La Chomba
+humantay-lake.jpg  - Humantay Lake
+salkantay-range.jpg  - Salkantay range
+el-encuentro.jpg  - El Encuentro
+republica-del-pisco.jpg  - República del Pisco
+mama-africa.jpg  - Mama Africa
+rainbow-mountain-vinicunca.jpg  - Rainbow Mountain (Vinicunca)
+alpacas-the-red-valley.jpg  - Alpacas & the Red Valley
+san-blas.jpg  - San Blas
+pachapapa.jpg  - Pachapapa
+museo-del-pisco.jpg  - Museo del Pisco
+pisac-ruins.jpg  - Pisac ruins
+pisac-market.jpg  - Pisac market
+qorikancha.jpg  - Qorikancha
+plaza-de-armas.jpg  - Plaza de Armas
+yola.jpg  - Yola
+ukukus.jpg  - Ukukus
+red-eye-to-medellin.jpg  - Red-eye to Medellín
+manila-laureles.jpg  - Manila & Laureles
+estadio-atanasio-girardot.jpg  - Estadio Atanasio Girardot
+mondongo-s.jpg  - Mondongo’s
+provenza.jpg  - Provenza
+comuna-13-graffiti-tour.jpg  - Comuna 13 graffiti tour
+the-outdoor-escalators.jpg  - The outdoor escalators
+hacienda-junin.jpg  - Hacienda Junín
+museo-casa-de-la-memoria.jpg  - Museo Casa de la Memoria
+plaza-botero-museo-de-antioquia.jpg  - Plaza Botero & Museo de Antioquia
+la-matriarca.jpg  - La Matriarca
+vintrash.jpg  - Vintrash
+clock-tower-gate.jpg  - Clock Tower Gate
+the-walled-city.jpg  - The Walled City
+getsemani.jpg  - Getsemaní
+la-cocina-de-pepina.jpg  - La Cocina de Pepina
+plaza-de-la-trinidad.jpg  - Plaza de la Trinidad
+cafe-havana.jpg  - Café Havana
+rosario-islands.jpg  - Rosario Islands
+snorkeling.jpg  - Snorkeling
+buena-vida-marisqueria.jpg  - Buena Vida Marisquería
+alquimico.jpg  - Alquímico
+calle-del-arsenal.jpg  - Calle del Arsenal
+castillo-san-felipe-de-barajas.jpg  - Castillo San Felipe de Barajas
+the-tunnels.jpg  - The tunnels
+la-mulata.jpg  - La Mulata
+bocagrande-beach.jpg  - Bocagrande beach
+street-food-at-plaza-de-la-trinidad.jpg  - Street food at Plaza de la Trinidad
+last-drinks-fly-home.jpg  - Last drinks & fly home

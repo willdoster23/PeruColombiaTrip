@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peru + Colombia trip (personal copy)</title>
+<meta name="claude:search" content="A photo-led two-week travel itinerary through Peru and Colombia: Lima, Paracas and Huacachina, Machu Picchu, Cusco, Medellín and Cartagena. Scroll through chapters with full-screen photos and a photo card for every activity, tour, restaurant and bar, describing what it is and what to order. Opens with a scroll-driven intro that reveals one word at a time. Styled like a tour company's trip guide or travel brochure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f1efec);--soft:light-dark(#5f5c58,#a9a5a0);
+--line:light-dark(#e7e4e0,#2a2a2c);--tint:light-dark(#f6f4f1,#18181a);--card:light-dark(#ffffff,#161618);--acc:light-dark(#c8412b,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.pad{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{font-size:14px;font-weight:600;color:var(--acc)}
+
+/* full-bleed photo bands: hero, chapter openers, end */
+.hero,.open,.end{position:relative;color:#fff;display:flex;overflow:hidden;background:#222}
+.hero img.bg,.open img.bg,.end img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after,.open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.74) 100%)}
+.hero .wrap,.open .wrap{position:relative;z-index:1;width:100%;padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}
+.hero{height:100svh;min-height:560px;align-items:flex-end}
+.hero .top{position:absolute;z-index:1;top:max(20px,env(safe-area-inset-top,0px));left:0;right:0;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+.hero h1{font-size:clamp(52px,11vw,120px);margin:10px 0 14px}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);max-width:36ch;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:14px;opacity:.95}
+.facts b{display:block;font:700 26px/1.1 "Playfair Display",Georgia,serif}
+.count{display:inline-block;margin-top:22px;background:#fff;color:#141414;border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+.count b{color:#c8412b}
+.open{min-height:86svh;align-items:flex-end}
+.open h2{font-size:clamp(44px,8vw,96px);margin:8px 0 10px;max-width:14ch}
+.open .when{font-size:16px;opacity:.95}
+.open .kicker{color:#fff;opacity:.9}
+.end{height:70svh;min-height:420px;align-items:center;justify-content:center;text-align:center}
+.end::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.end p{position:relative;z-index:1;font:italic 600 clamp(44px,8vw,88px)/1.05 "Playfair Display",Georgia,serif}
+
+/* opening scroll: one word at a time */
+.hype{position:relative;height:calc(100svh + 80svh);background:#0c0c0d;color:#fff}
+.hype .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:24px}
+.hype span{display:block;font:italic 700 clamp(34px,7.4svh,84px)/1.04 "Playfair Display",Georgia,serif;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.hype span.on{opacity:1;transform:none}
+.hype span.last{font-size:clamp(64px,15svh,170px);color:#ff7a5c;font-style:normal;letter-spacing:-.01em}
+.hype .cue{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom,0px));font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;transition:opacity .3s}
+.hype .cue.gone{opacity:0}
+@media(prefers-reduced-motion:reduce){.hype{height:100svh}.hype span{opacity:1;transform:none;transition:none}}
+
+
+
+/* sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* intro */
+.intro{padding-block:clamp(48px,8vw,96px)}
+.intro h2,.info h2{font-size:clamp(32px,5vw,48px);max-width:22ch}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:60ch;margin-top:14px}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.stop{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;background:#333}
+.stop img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.stop:hover img{transform:scale(1.04)}
+.stop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.stop span{position:absolute;z-index:1;left:14px;right:12px;bottom:12px;font-size:13px;line-height:1.35}
+.stop b{display:block;font:700 22px/1.1 "Playfair Display",Georgia,serif;margin-bottom:2px}
+@media(max-width:860px){.stops{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scrollbar-width:none}.stops::-webkit-scrollbar{display:none}.stop{flex:0 0 62%;scroll-snap-align:start}}
+
+/* day: same structure every day */
+.day{padding-block:clamp(44px,6vw,84px);border-bottom:1px solid var(--line)}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(22px,3vw,34px)}
+.dh h3{font-size:clamp(34px,4.6vw,52px);margin-top:8px}
+.dh .lede{font-size:18px;color:var(--soft);max-width:52ch}
+@media(max-width:820px){.dh{grid-template-columns:1fr;gap:12px}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{position:relative;aspect-ratio:16/10;background:var(--tint)}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .when{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:#141414;font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px}
+.card .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h4{font-size:23px}
+.card .what{font-size:13.5px;font-weight:600;color:var(--soft)}
+.card p{font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:5px;padding:1px 7px;margin-left:8px;white-space:nowrap;vertical-align:3px;font-family:Inter,sans-serif}
+.tag.ok{background:light-dark(#e3f2e8,#173323);color:light-dark(#1d6b3c,#86dba6)}
+.tag.todo{background:light-dark(#fff1d6,#3a2c10);color:light-dark(#8a5a00,#ffc96b)}
+
+/* info sections */
+.info{padding-block:clamp(56px,8vw,100px)}
+.info.tint{background:var(--tint)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.credits{font-size:13px;color:var(--soft);columns:2 320px;column-gap:40px;margin-top:16px;padding:0;list-style:none}
+.credits li{break-inside:avoid;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.stop img{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="hype" id="hype" aria-label="Oh friggin hell yeah, this trip is reps">
+  <div class="stick" aria-hidden="true"><span>Oh</span><span>friggin</span><span>hell</span><span>yeah</span><span>this</span><span>trip</span><span>is</span><span class="last">reps</span>
+    <div class="cue" id="cue">Scroll ↓</div></div>
+</section>
+
+<header class="hero">
+  <img class="bg" id="heroimg" src="mine/hero.jpg" data-fb="img/hero.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="Machu Picchu with Huayna Picchu behind it, in morning light" fetchpriority="high">
+  <div class="top pad"><span>Jan 3 – 16, 2027</span><span>5 friends</span></div>
+  <div class="wrap pad">
+    <div class="kicker" style="color:#fff">Peru · Colombia</div>
+    <h1>Pacific to<br>Caribbean</h1>
+    <p class="sub">Fourteen days. Sandboarding in the desert, sunrise at Machu Picchu, a 5,000-metre rainbow, Medellín after dark and island-hopping off Cartagena.</p>
+    <div class="count" id="count">Leaving in <b id="cd">—</b></div>
+    <div class="facts"><span><b>14</b>days</span><span><b>5</b>cities</span><span><b>5</b>flights</span><span><b>2</b>trains</span><span><b>5,000 m</b>highest point</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Chapters"><div class="wrap pad"><div class="scroll" id="nav">
+  <a href="#overview">Overview</a><a href="#lima">Lima</a><a href="#machu-picchu">Machu Picchu</a><a href="#cusco">Cusco</a><a href="#medellin">Medellín</a><a href="#cartagena">Cartagena</a>
+</div></div></nav>
+
+<section class="intro pad" id="overview">
+  <div class="wrap">
+    <div class="kicker">The trip</div>
+    <h2>Two countries, one very full two weeks</h2>
+    <p class="lead">We start on the Pacific in Lima, ride dune buggies in the desert, climb into the Andes for Machu Picchu and the high lakes and mountains around Cusco, then fly north to Medellín and finish on the Caribbean in Cartagena.</p>
+    <div class="stops" id="stops"></div>
+  </div>
+</section>
+
+<main id="chapters"></main>
+
+<section class="end"><img class="bg" src="mine/islands.jpg" data-fb="img/islands.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="Aerial view of Playa Blanca on Barú, white sand and turquoise water" loading="lazy"><p>See you in Lima.</p></section>
+
+<section class="info pad" id="credits">
+  <div class="wrap">
+    <div class="kicker">Photo credits</div>
+    <p class="lead">All photos are from Wikimedia Commons and Flickr, used under the licences listed. Food photos show the dish, not the specific restaurant.</p>
+    <ul class="credits" id="cred"><li>Loading credits…</li></ul>
+  </div>
+</section>
+
+<script>
+{
+const OK='<span class="tag ok">Booked</span>', TODO='<span class="tag todo">Reserve ahead</span>';
+/* Each card: [when, image, name, what it is, description, tag] */
+const CHAPTERS=[
+ {id:'lima',n:'Chapter one',name:'Lima & the desert coast',when:'Jan 3 – 7 · 3 nights in Miraflores',img:'miraflores',alt:'Miraflores, Lima: palm-lined clifftop park and towers',
+  days:[
+   {d:'Sunday, January 3',t:'Wheels up',lede:'Overnight to Lima. Sleep on the plane: the trip starts at breakfast.',cards:[
+    ['Travel','limaair','Fly to Lima','Overnight flight','We land on the Pacific coast in Miraflores, Lima’s clifftop neighbourhood. Our hostel is a few blocks from Kennedy Park.','']]},
+   {d:'Monday, January 4',t:'Clifftops, ceviche & Barranco',lede:'Ocean views, a pyramid older than the Incas, Lima’s best-loved dish, and the city’s artsy bohemian neighbourhood.',cards:[
+    ['Morning','parquedelamor','Miraflores clifftop walk','The Malecón','Parks strung along the cliffs above the Pacific: Parque del Amor’s mosaic walls and kissing statue, surfers below and paragliders overhead.',''],
+    ['Morning','pucllana','Huaca Pucllana','Pre-Inca adobe pyramid','A 1,500-year-old stepped pyramid of hand-made mud bricks, right in the middle of the city. Short guided tours.',''],
+    ['Lunch','ceviche','Mercado N°1 de Surquillo','Ceviche at the market','A busy local market with some of Lima’s freshest ceviche: raw fish cured in lime with red onion, chili, sweet potato and big Andean corn.',''],
+    ['Afternoon','barranco','Barranco','Lima’s artsy neighbourhood','Lima’s bohemian neighbourhood: colourful old mansions, street art, galleries, and the wooden Bridge of Sighs down to the beach.',''],
+    ['Dinner','lomosaltado','Rincón Chami','Old-school Peruvian','A no-frills Miraflores classic for traditional criollo food. Get the lomo saltado: stir-fried beef, onion, tomato and fries with rice.','']]},
+   {d:'Tuesday, January 5',t:'Islands, a vineyard & the dunes',lede:'A full-day tour south of Lima: a boat out to the wildlife islands, pisco tasting, then dune buggies and sandboarding in the desert until sunset.',cards:[
+    ['All day','ballestas','Ballestas Islands boat trip','2-hour guided boat ride','A boat out from Paracas to rocky islands covered in sea lions and huge flocks of seabirds.',OK],
+    ['All day','penguin','Humboldt penguins','Penguins in the desert','Yes, penguins. The cold Humboldt current brings wild penguins this close to the equator, sharing the rocks with the sea lions.',OK],
+    ['All day','candelabro','The Candelabro','Ancient desert geoglyph','A 180-metre candelabra carved into a desert hillside, visible only from the sea. Nobody knows for sure who made it.',OK],
+    ['All day','pisco','Pisco vineyard','Tasting at a local bodega','A stop at a bodega in the Ica valley, Peru’s pisco country, to see how the grape brandy is made and taste a few.',OK],
+    ['Afternoon','dunebuggy','Dune buggies at Huacachina','2 hours in the dunes','Open-frame buggies rip up and over giant dunes around a palm-ringed desert oasis, like a roller coaster on sand.',OK],
+    ['Afternoon','sandboarding','Sandboarding','Board down the dunes','The buggies stop at the top of the steepest dunes and you ride down standing up or head-first on your stomach. Then a sunset toast over the dunes.',OK]]},
+   {d:'Wednesday, January 6',t:'Catacombs, gold & the first nice dinner',lede:'Colonial downtown Lima, Peruvian-Chinese food, one of the best museums in South America, a 140-year-old bar and dinner #1.',cards:[
+    ['Morning','catacombs','San Francisco catacombs','Monastery crypts','Tunnels under a 17th-century monastery hold the bones of thousands of people, many arranged in circles. Plus a gorgeous old library upstairs.',''],
+    ['Morning','plazamayor','Plaza Mayor','Lima’s main square','Lima’s colonial heart: the cathedral, the Government Palace and yellow buildings with carved wooden balconies.',''],
+    ['Lunch','chifa','Chifa in Barrio Chino','Peruvian-Chinese food','Chifa is Peruvian-Chinese food, and Barrio Chino is packed with it. Share arroz chaufa (fried rice), tallarín saltado (stir-fried noodles) and crispy wantán.',''],
+    ['Afternoon','larcogold','Museo Larco','Ancient Peru in one museum','Thousands of years of ancient Peru in an 18th-century mansion: gold and silver jewellery, ceramics and a famous gallery of erotic pottery.',''],
+    ['Afternoon','chilcano','Antigua Taberna Queirolo','Bar since the 1880s','A Lima bar since the 1880s, with marble tables and its own pisco. Order a chilcano: pisco, ginger ale and lime.',''],
+    ['Dinner','isolina','Isolina','Barranco taberna','A celebrated Barranco taberna with huge, home-style Peruvian plates made for sharing: tacu tacu with steak, ceviche, lomo saltado.',OK]]}
+  ]},
+ {id:'machu-picchu',n:'Chapter two',name:'Machu Picchu',when:'Jan 7 – 8 · 1 night in Aguas Calientes',img:'aguas',alt:'Main square of Aguas Calientes with green mountains behind',
+  days:[
+   {d:'Thursday, January 7',t:'Plane, train, hot springs',lede:'Up into the Andes, then down the Sacred Valley by train to the cloud-forest town at the foot of Machu Picchu.',cards:[
+    ['Morning','andesflight','Fly Lima to Cusco','Short JetSMART flight','A quick hop from sea level into the Andes, with wild mountain views on the way down into Cusco.',OK],
+    ['Afternoon','train','PeruRail to Aguas Calientes','Scenic train','The train follows the Urubamba river as the valley narrows from dry mountains into steep green cloud forest. Big windows the whole way.',OK],
+    ['Evening','aguas','Aguas Calientes hot springs','Open-air thermal pools','Warm open-air thermal pools at the top of the main street, surrounded by jungle peaks. The perfect soak before the big day.',''],
+    ['Dinner','peruvianfood','Kusi Paya','Local Peruvian spot','A budget-friendly local spot with big portions of home-style Peruvian food. Early night after: Machu Picchu is first thing tomorrow.','']]},
+   {d:'Friday, January 8',t:'Machu Picchu at sunrise',lede:'The big one. Up the switchbacks at dawn, climb Machu Picchu Mountain for the view down over the whole citadel, then the train back to Cusco.',cards:[
+    ['Early morning','mpbus','Bus up to the gate','Hiram Bingham road','Buses wind up the switchbacks from town to the entrance in about 25 minutes. We still need to buy tickets in Aguas Calientes.',TODO],
+    ['Morning','mpmountain','Machu Picchu Mountain','Route 1-A climb','A steep climb up Inca stone stairs to about 3,000 m, looking straight down on the ruins and the Urubamba valley. About 3 hours up and down.',OK],
+    ['Morning','hero','The citadel','Circuit 1, the panoramic route','The classic postcard view from the upper terraces across the ruins to Huayna Picchu. No re-entry, so get every photo.',OK],
+    ['Morning','llama','Llamas on the terraces','Bonus','Llamas graze the terraces and pretty much pose for photos.',''],
+    ['Afternoon','urubamba','Train back toward Cusco','PeruRail','Back up the Sacred Valley as the light goes, with the river alongside.',OK],
+    ['Night','chicha','La Chomba','Classic Cusco picantería','One of Cusco’s oldest picanterías: loud, rustic and very local. Huge plates, and giant glasses of frutillada, strawberry chicha.','']]}
+  ]},
+ {id:'cusco',n:'Chapter three',name:'Cusco & the high Andes',when:'Jan 8 – 11 · 3 nights at Flying Dog',img:'cusco',alt:'Cobbled street in Cusco with church towers and mountains behind',
+  days:[
+   {d:'Saturday, January 9',t:'Humantay Lake',lede:'A private day trip to a turquoise glacier lake high in the Andes, then pisco and the biggest club in Cusco.',cards:[
+    ['All day','humantay','Humantay Lake','Private day trip','A turquoise glacier lake at about 4,200 m. A van to the trailhead, then a steep hike up. Our first big altitude day.',OK],
+    ['All day','salkantay','Salkantay range','The view','The trail looks out on the snow peaks of the Salkantay range, some of the highest mountains around Cusco.',OK],
+    ['Dinner','vegetarian','El Encuentro','Cheap, cheerful and mostly vegetarian','Cheap, cheerful and mostly vegetarian Andean food. Soup, a main and a drink for very little.',''],
+    ['Night','piscosour','República del Pisco','Pisco bar','A lively bar for Peru’s national drink, with flights and creative cocktails. Start with a classic pisco sour.',''],
+    ['Night','cusconight','Mama Africa','Club','Cusco’s best-known club, right on the Plaza de Armas, playing reggaeton until late. At 3,400 m, two drinks hit like four.','']]},
+   {d:'Sunday, January 10',t:'Rainbow Mountain',lede:'A pre-dawn start for the striped peak at about 5,000 m, the highest point of the trip. Then guinea pig in San Blas, if you are brave.',cards:[
+    ['All day','rainbow','Rainbow Mountain (Vinicunca)','Private day trip','Minerals stripe the mountain red, gold, green and purple. A 1–2 hour hike to the summit viewpoint at about 5,000 m, the highest point of the trip.',OK],
+    ['All day','alpaca','Alpacas & the Red Valley','Along the way','Herds of alpacas and llamas graze along the way, and from the top you can see into the deep red valley next door.',OK],
+    ['Evening','sanblas','San Blas','The artsy hill','Steep cobbled lanes above the Plaza de Armas full of workshops, cafés and views over Cusco’s red roofs.',''],
+    ['Dinner','cuy','Pachapapa','Guinea pig (cuy)','A San Blas courtyard restaurant with a wood-fired oven, home of cuy al horno: oven-roasted guinea pig. It has to be pre-ordered.',TODO],
+    ['Night','piscoflight','Museo del Pisco','Pisco bar','A bar built around pisco from all over Peru, with tasting flights and live music some nights.','']]},
+   {d:'Monday, January 11',t:'Pisac, Qorikancha & the red-eye',lede:'Inca terraces and a market in the Sacred Valley, the Inca sun temple, one last Cusco night, then the overnight flight to Colombia.',cards:[
+    ['Morning','pisac','Pisac ruins','Inca citadel and terraces','Giant curved Inca terraces climb the mountain above town, with temples along the ridge. Needs the Boleto Turístico.',TODO],
+    ['Lunch','pisacmarket','Pisac market','Andean market','Textiles, ceramics and alpaca everything in the square below the ruins. The best souvenir stop of the trip.',''],
+    ['Evening','qorikancha','Qorikancha','Inca temple of the sun','The Inca empire’s temple of the sun, once covered in gold, with a Spanish monastery built right on top of its perfect stone walls.',''],
+    ['Evening','cuscoplazaday','Plaza de Armas','Cusco’s main square','The cathedral and the Jesuit church face each other across Cusco’s main square, all lit up at night.',''],
+    ['Dinner','lomosaltado','Yola','Big local plates','A popular local spot for hearty Andean food and one of Cusco’s best adobos, a slow-cooked marinated pork stew.',''],
+    ['Night','cuscoplaza','Ukukus','Live music bar','A long-running Cusco bar with live bands and a packed dance floor.',''],
+    ['Late','andesflight','Red-eye to Medellín','Overnight JetSMART flight','Goodbye Andes. We fly north overnight, swapping soles for pesos and pisco for aguardiente, and wake up in Colombia.',OK]]}
+  ]},
+ {id:'medellin',n:'Chapter four',name:'Medellín',when:'Jan 12 – 14 · 2 nights at Los Patios',img:'medellin',alt:'Medellín from above, a valley full of city under green mountains',
+  days:[
+   {d:'Tuesday, January 12',t:'Hello, Medellín',lede:'The City of Eternal Spring: leafy neighbourhoods on foot, the stadium, tripe soup that is better than it sounds, then out in Provenza.',cards:[
+    ['Afternoon','medellin','Manila & Laureles','Walk the neighbourhoods','Manila is a leafy corner of El Poblado full of cafés; Laureles is a calm local neighbourhood of tree-lined circular streets.',''],
+    ['Afternoon','stadium','Estadio Atanasio Girardot','The soccer stadium','Home of both big Medellín clubs, Atlético Nacional and Independiente Medellín. If there’s a game, the atmosphere is intense.',''],
+    ['Dinner','bandeja','Mondongo’s','Medellín tripe soup','A local institution for mondongo, a rich tripe and pork soup with rice, avocado, banana and arepas. Trust the process.',''],
+    ['Night','provenza','Provenza','Bar street','Medellín’s trendiest few blocks: rooftop bars, cocktail spots and clubs, packed every night. Karol G named a song after it.','']]},
+   {d:'Wednesday, January 13',t:'Comuna 13 & dinner #2',lede:'A neighbourhood that went from one of the most dangerous in the city to an open-air gallery, the city’s best-known dishes, Botero’s giant statues, and the second nice dinner.',cards:[
+    ['Morning','comuna13','Comuna 13 graffiti tour','Walking tour with local guides','Local guides tell how one of the city’s most dangerous neighbourhoods became an open-air gallery, with murals, hip-hop dancers and street food.',''],
+    ['Morning','escalators','The outdoor escalators','Part of the tour','A chain of outdoor escalators climbs the steep hillside, built to connect the neighbourhood to the city. Great views from the top.',''],
+    ['Lunch','bandeja','Hacienda Junín','Bandeja paisa','A classic downtown spot for bandeja paisa: beans, rice, ground beef, chicharrón, chorizo, egg, plantain, avocado and an arepa. One plate feeds two.',''],
+    ['Afternoon','medellin','Museo Casa de la Memoria','Colombia’s armed conflict','A powerful free museum about the people affected by decades of conflict in Colombia, and the city’s recovery.',''],
+    ['Afternoon','botero','Plaza Botero & Museo de Antioquia','Art downtown','Twenty-three giant bronze sculptures by Medellín’s own Fernando Botero, with many more of his paintings inside the museum.',''],
+    ['Dinner','bandeja','La Matriarca','Nice dinner #2','A lively restaurant built around chicharrón, crispy pork belly, done classic and creative, with live music some nights.',TODO],
+    ['Night','provenza','Vintrash','Club','A multi-floor El Poblado club with throwback 80s, 90s and 2000s nights alongside Latin music. Bring a passport photocopy for the door.','']]}
+  ]},
+ {id:'cartagena',n:'Chapter five',name:'Cartagena',when:'Jan 14 – 16 · 2 nights at Los Patios, Getsemaní',img:'cartagena',alt:'Bright blue colonial house with wooden balconies in Cartagena',
+  days:[
+   {d:'Thursday, January 14',t:'Into the walled city',lede:'A short flight to the Caribbean. Colonial walls, painted balconies, street life in Getsemaní and salsa until late.',cards:[
+    ['Afternoon','clocktower','Clock Tower Gate','Way into the old city','The Torre del Reloj is the main gate through the walls, opening straight into the colonial centre.',''],
+    ['Afternoon','cartagena','The Walled City','UNESCO World Heritage site','Colourful colonial streets inside 11 km of stone walls, bougainvillea spilling off wooden balconies. Walk the top of the walls at sunset.',OK],
+    ['Afternoon','getsemani','Getsemaní','The coolest neighbourhood','Just outside the walls and where we’re staying: murals, flags strung over the streets, street food and bars everywhere.',''],
+    ['Dinner','postanegra','La Cocina de Pepina','Caribbean home cooking','A small family-run spot on a Getsemaní alley for coastal classics: posta negra, beef slow-cooked in a dark sweet sauce, and mote de queso.',''],
+    ['Night','trinidad','Plaza de la Trinidad','Getsemaní’s square','At night the plaza in front of the church fills with street food, performers and people drinking on the steps.',''],
+    ['Night','getsemani','Café Havana','Live salsa','A famous Cuban-style salsa bar with live bands and a packed dance floor. Go a bit early to beat the line.','']]},
+   {d:'Friday, January 15',t:'Five-island hop',lede:'A full day on the boat through the Rosario Islands: white sand, clear water and snorkeling, then seafood, cocktails and Calle del Arsenal.',cards:[
+    ['All day','islands','Rosario Islands','Five-island boat tour','A full day hopping the Rosario archipelago: coral snorkeling, a party sandbar like Cholón, and Playa Blanca on Barú.',''],
+    ['All day','tintipan','Snorkeling','Clear Caribbean water','Coral reefs and tropical fish in the protected national park around the islands.',''],
+    ['Dinner','seafood','Buena Vida Marisquería','Seafood and a rooftop','A lively seafood spot with a rooftop terrace, creative cocktails and live music some nights.',TODO],
+    ['Night','cartagena','Alquímico','Cocktail bar','A three-storey cocktail bar in the Walled City, rated one of the best in Latin America, ending on a rooftop with a DJ.',''],
+    ['Night','getsemani','Calle del Arsenal','Club street','A row of clubs along the water in Getsemaní, Cartagena’s main late-night strip. Things get going late.','']]},
+   {d:'Saturday, January 16',t:'Fortress, beach, home',lede:'The biggest fortress Spain built in the Americas, a beach afternoon, one last plaza night, then the flight home.',cards:[
+    ['Morning','sanfelipe','Castillo San Felipe de Barajas','The fortress','A massive stone fortress on a hill over the city, built to keep out pirates and the British.',''],
+    ['Morning','fortunnel','The tunnels','Under the fortress','A maze of narrow brick tunnels runs under the castle, built so soldiers could move unseen and listen for enemies digging below.',''],
+    ['Lunch','fish','La Mulata','Caribbean lunch','A casual San Diego spot with a short daily menu of coastal dishes, like fried fish with coconut rice and patacones.',''],
+    ['Afternoon','beach','Bocagrande beach','Last beach afternoon','Cartagena’s beach strip, backed by high-rises, for a last swim.',''],
+    ['Dinner','arepa','Street food at Plaza de la Trinidad','Last dinner','Food carts for arepa de huevo (fried corn arepa with an egg inside), skewers and fresh juice.',''],
+    ['Night','trinidad','Last drinks & fly home','Getsemaní','A last round in the plaza where Cartagena’s nights start, and one more toast to two weeks, two countries and five cities.','']]}
+  ]}
+];
+
+const STOPS=[['lima','miraflores','Lima','Jan 3 – 7'],['machu-picchu','aguas','Machu Picchu','Jan 7 – 8'],['cusco','cusco','Cusco','Jan 8 – 11'],['medellin','medellin','Medellín','Jan 12 – 14'],['cartagena','cartagena','Cartagena','Jan 14 – 16']];
+
+const $=id=>document.getElementById(id);
+
+{const H=$('hype'),W=[...H.querySelectorAll('span')],cue=$('cue');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cue.classList.add('gone');}
+ else{let raf=0;const upd=()=>{raf=0;const total=H.offsetHeight-innerHeight;const p=total>0?Math.min(1,Math.max(0,-H.getBoundingClientRect().top/total)):1;
+   const n=Math.min(W.length,1+Math.floor(p*(W.length-1)*1.15));W.forEach((w,i)=>w.classList.toggle('on',i<n));cue.classList.toggle('gone',n>=W.length);};
+   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}}
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const U={"op-miraflores": {"url": "mine/miraflores.jpg", "name": "Aarom Ore", "profile": "https://unsplash.com/@creatorsproduce", "html": "https://unsplash.com/photos/city-on-island-during-day-Yrqyn1Gb80k", "alt": "city on island during day"}, "hero": {"url": "mine/hero.jpg", "name": "Ed Wingate", "profile": "https://unsplash.com/@ed_wingate", "html": "https://unsplash.com/photos/the-sun-shines-on-the-ruins-of-a-mountain-kxkhsVY8-vU", "alt": "The sun shines on the ruins of a mountain"}, "op-cusco": {"url": "mine/cusco.jpg", "name": "NINA PASCAL", "profile": "https://unsplash.com/@nina1795", "html": "https://unsplash.com/photos/people-walking-on-street-during-daytime-G-ZdZQyoeWg", "alt": "people walking on street during daytime"}, "op-medellin": {"url": "mine/medellin.jpg", "name": "Joel Duncan", "profile": "https://unsplash.com/@joelduncan", "html": "https://unsplash.com/photos/city-buildings-during-sunset-Iqa-WlbNjqs", "alt": "city buildings during sunset"}, "op-cartagena": {"url": "mine/cartagena.jpg", "name": "Ricky Beron", "profile": "https://unsplash.com/@nacio1966", "html": "https://unsplash.com/photos/a-narrow-city-street-lined-with-colorful-buildings-acH94SHbWS4", "alt": "a narrow city street lined with colorful buildings"}, "sandboarding": {"url": "mine/sandboarding.jpg", "name": "Jorge Otero", "profile": "https://unsplash.com/@oterex", "html": "https://unsplash.com/photos/a-man-riding-a-skateboard-down-a-sandy-hill-NeJ4iSfH_ks", "alt": "a man riding a skateboard down a sandy hill"}, "kusi-paya": {"url": "mine/kusi-paya.jpg", "name": "Deb Dowd", "profile": "https://unsplash.com/@fin777", "html": "https://unsplash.com/photos/people-standing-beside-yellow-train-during-daytime-Fg3ChkQB9A0", "alt": "people standing beside yellow train during daytime"}, "aguas-calientes-hot-springs": {"url": "mine/aguas-calientes-hot-springs.jpg", "name": "Mike Swigunski", "profile": "https://unsplash.com/@mike_swigunski", "html": "https://unsplash.com/photos/brown-wooden-bridge-over-river-1cEHvIY_p5I", "alt": "brown wooden bridge over river"}, "republica-del-pisco": {"url": "mine/republica-del-pisco.jpg", "name": "Iker Merodio", "profile": "https://unsplash.com/@ikermerodio", "html": "https://unsplash.com/photos/a-frothy-cocktail-garnished-with-a-dried-lime-slice-lAGOka3fmVA", "alt": "A frothy cocktail garnished with a dried lime slice"}, "mama-africa": {"url": "mine/mama-africa.jpg", "name": "Loris Boulinguez", "profile": "https://unsplash.com/@cli_k", "html": "https://unsplash.com/photos/crowd-dancing-under-blue-lights-at-a-concert-jXDjKtuatkY", "alt": "Crowd dancing under blue lights at a concert"}, "yola": {"url": "mine/yola.jpg", "name": "Roberto Carlos Román Don", "profile": "https://unsplash.com/@srcharls", "html": "https://unsplash.com/photos/white-rice-on-brown-ceramic-bowl-TS_g_856-CA", "alt": "white rice on brown ceramic bowl"}, "ukukus": {"url": "mine/ukukus.jpg", "name": "Zhang Ziyu", "profile": "https://unsplash.com/@rs1497", "html": "https://unsplash.com/photos/band-performing-live-music-in-a-dimly-lit-bar-TEduS94ApXg", "alt": "Band performing live music in a dimly lit bar"}, "provenza": {"url": "mine/provenza.jpg", "name": "Kelly Sikkema", "profile": "https://unsplash.com/@kellysikkema", "html": "https://unsplash.com/photos/four-clear-drinking-glasses-on-black-surface-1ZmB4XbSVRg", "alt": "four clear drinking glasses on black surface"}, "vintrash": {"url": "mine/vintrash.jpg", "name": "Aleksandr Popov", "profile": "https://unsplash.com/@5tep5", "html": "https://unsplash.com/photos/a-group-of-people-standing-around-in-a-room-9vDdkxSCAD4", "alt": "a group of people standing around in a room"}, "plaza-de-la-trinidad": {"url": "mine/plaza-de-la-trinidad.jpg", "name": "Laparte Photography", "profile": "https://unsplash.com/@marilolaparte", "html": "https://unsplash.com/photos/a-group-of-people-sitting-on-the-side-of-a-street-VKC0wTQ8g64", "alt": "a group of people sitting on the side of a street"}, "alquimico": {"url": "mine/alquimico.jpg", "name": "Andreas Andreas Conrad", "profile": "https://unsplash.com/@frontrowsociety_net", "html": "https://unsplash.com/photos/people-socializing-at-modern-rooftop-bar-qfXdhMXyEuE", "alt": "People socializing at a modern rooftop bar with a patterned ceiling and city views"}, "snorkeling": {"url": "mine/snorkeling.jpg", "name": "NEOM", "profile": "https://unsplash.com/@neom", "html": "https://unsplash.com/photos/a-woman-scubas-over-a-colorful-coral-reef-jTxhUMyPTrE", "alt": "a woman scubas over a colorful coral reef"}, "last-drinks-fly-home": {"url": "mine/last-drinks-fly-home.jpg", "name": "Ricky Beron", "profile": "https://unsplash.com/@nacio1966", "html": "https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-tall-buildings-bdr8QlpcpRo", "alt": "a group of people walking down a street next to tall buildings"}, "dune-buggies-at-huacachina": {"url": "mine/dune-buggies-at-huacachina.jpg", "name": "Youssef", "profile": "https://unsplash.com/@theworldthrumylenses", "html": "https://unsplash.com/photos/a-couple-of-vehicles-that-are-in-the-sand-WFZrjcI__Ws", "alt": "a couple of vehicles that are in the sand"}, "plaza-mayor": {"url": "mine/plaza-mayor.jpg", "name": "Eduardo Garcia", "profile": "https://unsplash.com/@eduardoxxvlll", "html": "https://unsplash.com/photos/beige-concrete-building-under-blue-sky-and-white-clouds-during-daytime-cRHwRTXodcw", "alt": "beige concrete building under blue sky and white clouds during daytime"}, "antigua-taberna-queirolo": {"url": "mine/antigua-taberna-queirolo.jpg", "name": "Judy Beth Morris", "profile": "https://unsplash.com/@judy_beth_morris_idaho", "html": "https://unsplash.com/photos/antique-bar-with-wooden-counter-and-stools-qwCm0vIcG04", "alt": "Antique bar with wooden counter and stools"}, "la-matriarca": {"url": "mine/la-matriarca.jpg", "name": "Romain Gal", "profile": "https://unsplash.com/@wamstudio", "html": "https://unsplash.com/photos/people-enjoying-a-candlelit-dinner-at-a-dimly-lit-restaurant-UEjjO-aJtZ8", "alt": "People enjoying a candlelit dinner at a dimly lit restaurant"}};
+const UTM='?utm_source=trip_page&utm_medium=referral';
+const ucred=m=>'';
+const uimg=(m,a,cls='',w=1080)=>`<img class="${cls}" src="${U[m].url.replace('w=1080','w='+w)}" alt="${a}" loading="lazy" decoding="async">${ucred(m)}`;
+const picc=(m,k,a)=>U[m]?uimg(m,a):`<img src="mine/${m}.jpg" data-fb="img/${k}.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="${a}" loading="lazy" decoding="async">`;
+const pic=(k,a,cls='')=>`<img class="${cls}" src="mine/${k}.jpg" data-fb="img/${k}.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="${a}" loading="lazy" decoding="async">`;
+
+if(U.hero){const h=$('heroimg');h.removeAttribute('onerror');h.src=U.hero.url.replace('w=1080','w=1920');h.insertAdjacentHTML('afterend',ucred('hero'));}
+$('stops').innerHTML=STOPS.map(([id,k,n,d])=>`<a class="stop" href="#${id}">${U['op-'+k]?uimg('op-'+k,n,'',600):pic(k,n)}<span><b>${n}</b>${d}</span></a>`).join('');
+
+let dayNo=0;
+$('chapters').innerHTML=CHAPTERS.map(c=>`
+<section class="open" id="${c.id}">${U['op-'+c.img]?uimg('op-'+c.img,c.alt,'bg',1920):`<img class="bg" src="mine/${c.img}.jpg" data-fb="img/${c.img}.jpg" onerror="this.onerror=null;this.src=this.dataset.fb" alt="${c.alt}" loading="lazy">`}
+  <div class="wrap pad"><div class="kicker">${c.n}</div><h2>${c.name}</h2><p class="when">${c.when}</p></div></section>
+${c.days.map(d=>{dayNo++;return `<article class="day pad"><div class="wrap">
+  <div class="dh"><div><div class="kicker">Day ${dayNo} · ${d.d}</div><h3>${d.t}</h3></div><p class="lede">${d.lede}</p></div>
+  <div class="cards">${d.cards.map(([w,k,n,what,desc,tag])=>`<div class="card"><div class="im">${picc(slug(n),k,n+' – '+what)}<span class="when">${w}</span></div>
+    <div class="bd"><h4>${n}</h4><div class="what">${what}</div><p>${desc}</p></div></div>`).join('')}</div>
+</div></article>`}).join('')}`).join('');
+
+
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const diff=Math.round((new Date(2027,0,3)-today)/864e5);
+if(diff>1)$('cd').textContent=diff+' days';
+else if(diff===1)$('cd').textContent='1 day';
+else if(diff>-14)$('count').textContent='Day '+(1-diff)+' of 14. We are here.';
+else $('count').textContent='What a trip.';
+
+const links=[...document.querySelectorAll('#nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const navObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.setAttribute('aria-current',j===i));const a=links[i],box=$('nav');box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&navObs.observe(s));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CR=[{"key": "aguas", "file": "File:Aguas Calientes, Cuzco, Perú, 2015-07-30, DD 68.JPG", "artist": "Diego Delso", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Aguas_Calientes,_Cuzco,_Per%C3%BA,_2015-07-30,_DD_68.JPG"}, {"key": "bandeja", "file": "File:Bandeja paisa, plato Colombiano.jpg", "artist": "Wilfredo Rodríguez (Wilfredor)", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Bandeja_paisa,_plato_Colombiano.jpg"}, {"key": "barranco", "file": "File:Barranco District Lima Peru.jpg", "artist": "tadekk", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Barranco_District_Lima_Peru.jpg"}, {"key": "cartagena", "file": "File:Cartagena, Colombia (5049256137).jpg", "artist": "Pedro Szekely from Los Angeles, USA", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Cartagena,_Colombia_(5049256137).jpg"}, {"key": "ceviche", "file": "File:Cebiche de corvina.JPG", "artist": "Picanteria karol", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Cebiche_de_corvina.JPG"}, {"key": "comuna13", "file": "File:Graffiti in Comuna 13, Medellín 03.jpg", "artist": "Bernard Gagnon", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Graffiti_in_Comuna_13,_Medell%C3%ADn_03.jpg"}, {"key": "cusco", "file": "File:Vista Calle Suecia.jpg", "artist": "tomscoffin", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Vista_Calle_Suecia.jpg"}, {"key": "cuscoplaza", "file": "File:Plaza de armas del cusco tomas nocturnas 01.jpg", "artist": "JEAMpisho", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_armas_del_cusco_tomas_nocturnas_01.jpg"}, {"key": "getsemani", "file": "File:Getsemani Street Scene, Cartagena, Colombia (24503358951).jpg", "artist": "Joe Ross from Lansing, Michigan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Getsemani_Street_Scene,_Cartagena,_Colombia_(24503358951).jpg"}, {"key": "hero", "file": "File:Machu Picchu, 2023 (012).jpg", "artist": "Draceane", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg"}, {"key": "humantay", "file": "File:Laguna de Humantay.jpg", "artist": "Lizandroconde", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Laguna_de_Humantay.jpg"}, {"key": "islands", "file": "File:Playa Blanca, Barú.jpg", "artist": "Felipeortegag", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Playa_Blanca,_Bar%C3%BA.jpg"}, {"key": "medellin", "file": "File:Centro de Medellín en dron 04.jpg", "artist": "Juan Gómez", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Centro_de_Medell%C3%ADn_en_dron_04.jpg"}, {"key": "miraflores", "file": "File:Miraflores 2023.jpg", "artist": "Mojnsen", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Miraflores_2023.jpg"}, {"key": "pisac", "file": "File:Pisac - panoramio (2).jpg", "artist": "Pavel Špindler", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Pisac_-_panoramio_(2).jpg"}, {"key": "pucllana", "file": "File:Huaca Pucllana Miraflores.jpg", "artist": "McKay Savage", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Huaca_Pucllana_Miraflores.jpg"}, {"key": "qorikancha", "file": "File:Coricancha, Cusco, Perú, 2015-07-31, DD 68.JPG", "artist": "Diego Delso", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Coricancha,_Cusco,_Per%C3%BA,_2015-07-31,_DD_68.JPG"}, {"key": "rainbow", "file": "File:Montañaarcoirisperuabanto.jpg", "artist": "Diego Aldrin Abanto Ricce", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Monta%C3%B1aarcoirisperuabanto.jpg"}, {"key": "sanfelipe", "file": "File:62 - Carthagène - Décembre 2008.jpg", "artist": "Martin St-Amant (S23678)", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:62_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg"}, {"key": "tintipan", "file": "File:Tintipán island.JPG", "artist": "Ulughmuztagh", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Tintip%C3%A1n_island.JPG"}, {"key": "train", "file": "File:Perurail Vistadome car in Aguascalientes, Perú.jpg", "artist": "", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Perurail_Vistadome_car_in_Aguascalientes,_Per%C3%BA.jpg"}, {"key": "alpaca", "file": "Alpacas in Vinicunca.jpg", "artist": "Alec Gamoff", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Alpacas_in_Vinicunca.jpg"}, {"key": "andesflight", "file": "The Andes", "artist": "kke227", "license": "CC BY-NC-ND 2.0", "url": "https://www.flickr.com/photos/8777473@N05/3184083110"}, {"key": "arepa", "file": "Arepa de huevo por dentro.jpg", "artist": "Jdvillalobos", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Arepa_de_huevo_por_dentro.jpg"}, {"key": "ballestas", "file": "Sea lions of Ballestas Islands.jpg", "artist": "Maasaak", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Sea_lions_of_Ballestas_Islands.jpg"}, {"key": "beach", "file": "Bocagrande, Cartagena 01.jpg", "artist": "Bernard Gagnon", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Bocagrande,_Cartagena_01.jpg"}, {"key": "botero", "file": "Medellín, Plaza Botero, 2023-07 CN-01.jpg", "artist": "Steffen Schmitz (more photos)", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Medell%C3%ADn,_Plaza_Botero,_2023-07_CN-01.jpg"}, {"key": "candelabro", "file": "Paracas Candelabra - Ica, Peru - 2011.jpg", "artist": "Pierre André Leclercq", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Paracas_Candelabra_-_Ica,_Peru_-_2011.jpg"}, {"key": "catacombs", "file": "Catacombs", "artist": "quinet", "license": "CC BY 2.0", "url": "https://www.flickr.com/photos/91994044@N00/111247439"}, {"key": "chicha", "file": "Picanterías cusqueñas 05.jpg", "artist": "Johnattan Rupire", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Picanter%C3%ADas_cusque%C3%B1as_05.jpg"}, {"key": "clocktower", "file": "Puerta del Reloj, Cartagena 04.jpg", "artist": "Bernard Gagnon", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Puerta_del_Reloj,_Cartagena_04.jpg"}, {"key": "cusconight", "file": "Calle Siete Culebras - Cusco - Peru - at night towards Choquechaka.jpg", "artist": "AgainErick", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Calle_Siete_Culebras_-_Cusco_-_Peru_-_at_night_towards_Choquechaka.jpg"}, {"key": "cuscoplazaday", "file": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 77.JPG", "artist": "Diego Delso", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Catedral,_Plaza_de_Armas,_Cusco,_Per%C3%BA,_2015-07-31,_DD_77.JPG"}, {"key": "cuy", "file": "Roasted Guinea Pig (92501489).jpg", "artist": "Thomas Quine", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Roasted_Guinea_Pig_(92501489).jpg"}, {"key": "escalators", "file": "Escaleras eléctricas de la comuna 13, Medellín - 04.jpg", "artist": "Juan Gómez", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Escaleras_el%C3%A9ctricas_de_la_comuna_13,_Medell%C3%ADn_-_04.jpg"}, {"key": "fish", "file": "Mojarra frita guerrerense.jpg", "artist": "Ix kimiaranda", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mojarra_frita_guerrerense.jpg"}, {"key": "fortunnel", "file": "Inside the tunnels of the Castillio de San Felipe, Cartagena, Colombia (24805136455).jpg", "artist": "Joe Ross from Lansing, Michigan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Inside_the_tunnels_of_the_Castillio_de_San_Felipe,_Cartagena,_Colombia_(24805136455).jpg"}, {"key": "isolina", "file": "Ají de gallina y papas - Cocina Peruana", "artist": "MI PERÚ", "license": "Public domain", "url": "https://www.flickr.com/photos/134894678@N07/27253375182"}, {"key": "limaair", "file": "City of Lima, Peru.jpg", "artist": "Federico", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:City_of_Lima,_Peru.jpg"}, {"key": "llama", "file": "Llama on Machu Picchu's terraces (Unsplash).jpg", "artist": "Antón Jáuregui antonjau", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Llama_on_Machu_Picchu%27s_terraces_(Unsplash).jpg"}, {"key": "lomosaltado", "file": "Lomo Saltado", "artist": "Serdar Gurbuz Photography", "license": "CC BY-ND 2.0", "url": "https://www.flickr.com/photos/12859363@N04/2362138879"}, {"key": "mpbus", "file": "Buses on the switchback climb to Machu Picchu.jpg", "artist": "Jimmy Harris", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Buses_on_the_switchback_climb_to_Machu_Picchu.jpg"}, {"key": "mpmountain", "file": "99 - Machu Picchu - Juin 2009.edit3.jpg", "artist": "Martin St-Amant (S23678)", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:99_-_Machu_Picchu_-_Juin_2009.edit3.jpg"}, {"key": "parquedelamor", "file": "2017 Lima - Parque del amor.jpg", "artist": "Felipe Restrpo Acosta", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2017_Lima_-_Parque_del_amor.jpg"}, {"key": "penguin", "file": "Humboldt Penguins on the Ballestas Islands (6990567902).jpg", "artist": "Alex Proimos from Sydney, Australia", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Humboldt_Penguins_on_the_Ballestas_Islands_(6990567902).jpg"}, {"key": "peruvianfood", "file": "Trucha frita con vista al puerto de Copacabana.jpg", "artist": "Mferjh", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Trucha_frita_con_vista_al_puerto_de_Copacabana.jpg"}, {"key": "pisacmarket", "file": "Pisac, Peru - 54529933030.jpg", "artist": "flowcomm", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Pisac,_Peru_-_54529933030.jpg"}, {"key": "pisco", "file": "Botelles de pisco de la bodega Lazo.jpg", "artist": "Pitxiquin", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Botelles_de_pisco_de_la_bodega_Lazo.jpg"}, {"key": "plazamayor", "file": "Plaza de Armas, Lima, Peru.jpg", "artist": "Allan Grey", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas,_Lima,_Peru.jpg"}, {"key": "postanegra", "file": "Posta cartagenera o negra.jpg", "artist": "Xemenendura", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Posta_cartagenera_o_negra.jpg"}, {"key": "provenza", "file": "El poblado, Medellín.jpg", "artist": "william gil", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:El_poblado,_Medell%C3%ADn.jpg"}, {"key": "salkantay", "file": "Humantay, 2023 (03).jpg", "artist": "Draceane", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Humantay,_2023_(03).jpg"}, {"key": "sanblas", "file": "Iglesia de San Blas, Cusco.jpg", "artist": "Garett Schromm", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Blas,_Cusco.jpg"}, {"key": "seafood", "file": "Cazuela de mariscos.jpg", "artist": "Aleposta", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Cazuela_de_mariscos.jpg"}, {"key": "stadium", "file": "Estadio Atanasio Girardot 2024.jpg", "artist": "Oo. Denis .oO", "license": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Estadio_Atanasio_Girardot_2024.jpg"}, {"key": "trinidad", "file": "Plaza Trinidad, Getsemani Street Scene, Cartagena, Colombia (24503272541).jpg", "artist": "Joe Ross from Lansing, Michigan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Plaza_Trinidad,_Getsemani_Street_Scene,_Cartagena,_Colombia_(24503272541).jpg"}, {"key": "urubamba", "file": "Machu Picchu, Urubamba river, train", "artist": "TheFutureIsUnwritten", "license": "CC BY-ND 2.0", "url": "https://www.flickr.com/photos/28752281@N07/3483319469"}, {"key": "vegetarian", "file": "Traditional maize and legume varieties in Santa Teresa, Cusco, Peru.jpg", "artist": "H.dav.are", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Traditional_maize_and_legume_varieties_in_Santa_Teresa,_Cusco,_Peru.jpg"}, {"key": "dunebuggy", "file": "Sandrail at Dumont Dunes CA 2011.jpg", "artist": "DukeDoG123", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Sandrail_at_Dumont_Dunes_CA_2011.jpg"}, {"key": "sandboarding", "file": "Sandboarding di Gumuk Pasir Parangtritis, Yogyakrata.jpg", "artist": "Hendrojkson", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Sandboarding_di_Gumuk_Pasir_Parangtritis,_Yogyakrata.jpg"}, {"key": "chifa", "file": "Tallarin saltado con pollo en trozos 28042010.JPG", "artist": "Dtarazona", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Tallarin_saltado_con_pollo_en_trozos_28042010.JPG"}, {"key": "chilcano", "file": "Chilcano de Pisco Superba 09012010.JPG", "artist": "Dtarazona", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Chilcano_de_Pisco_Superba_09012010.JPG"}, {"key": "piscosour", "file": "Pisco sour 20100613b.JPG", "artist": "Dtarazona", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Pisco_sour_20100613b.JPG"}, {"key": "piscoflight", "file": "Pisco sour (buffet).JPG", "artist": "Dtarazona", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Pisco_sour_(buffet).JPG"}, {"key": "larcogold", "file": "Lima mochica headdress Larco musé Rafael Larco.jpg", "artist": "PIERRE ANDRE LECLERCQ", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Lima_mochica_headdress_Larco_mus%C3%A9_Rafael_Larco.jpg"}];
+$('cred').innerHTML=Object.entries(U).map(([k,u])=>`<li>Photo by <a href="${esc(u.profile)}?utm_source=trip_page&utm_medium=referral">${esc(u.name)}</a> on <a href="https://unsplash.com/?utm_source=trip_page&utm_medium=referral">Unsplash</a></li>`).join('')
+ +CR.map(c=>`<li><a href="${esc(c.url)}">${esc(c.file.replace(/^File:/,'').replace(/\.(jpe?g|JPG|png)$/,''))}</a> · ${esc(c.artist||'see file page')} · ${esc(c.license)}</li>`).join('');
+
+addEventListener('claude:export',e=>{let n=0;e.detail.setRows('#chapters',CHAPTERS.flatMap(c=>c.days.flatMap(d=>{n++;return d.cards.map(x=>({Day:'Day '+n,Date:d.d,When:x[0],Name:x[2],What:x[3],Details:x[4],Status:x[5].replace(/<[^>]+>/g,'')}))})));});
+}
+</script>
+<script>
+{
+const CH=['lima','machu-picchu','cusco','medellin','cartagena'];
+const tracks=[1,2,3,4,5,6].map(n=>{const a=new Audio('music/willsong'+n+'.mp3');a.loop=true;a.preload='auto';a.volume=0;return a;});
+let cur=-1,blocked=false;const FADE=1400;
+function fade(a,to){cancelAnimationFrame(a._raf);const from=a.volume,t0=performance.now();
+  if(to>0&&a.paused)a.play().catch(()=>{blocked=true;});
+  const step=t=>{const k=Math.min(1,(t-t0)/FADE);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+    if(k<1)a._raf=requestAnimationFrame(step);else if(to===0)a.pause();};a._raf=requestAnimationFrame(step);}
+function which(){let idx=5;CH.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.5)idx=i;});return idx;}
+function sync(force){const i=which();if(i===cur&&!force)return;if(cur>=0&&cur!==i)fade(tracks[cur],0);cur=i;fade(tracks[i],1);}
+// plays straight away where the browser allows it; otherwise starts on the first click, tap or key press
+sync(true);
+const kick=()=>{if(blocked||tracks[cur].paused){blocked=false;sync(true);}};
+['pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,kick,{passive:true}));
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync();})},{passive:true});
+}
+</script>
+</body>
+</html>
